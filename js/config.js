@@ -14,4 +14,4 @@ export const FIREBASE_CONFIG = {
 
 // Öffentlicher VAPID-Key für Web-Push (der private Key liegt nur in den GitHub Secrets).
 // Erzeugen mit: npx web-push generate-vapid-keys
-export const VAPID_PUBLIC_KEY = '';
+export const VAPID_PUBLIC_KEY = 'BHdY-jSy3dDey0t8I4i645AN8t2GFJxKWJiEIa4jOe8vzgHZj0HBt-0Y-NVyd8c4XGXfdWrzSi4d0jf5TtBuNXY';
