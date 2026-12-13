@@ -1,6 +1,6 @@
 // Service Worker: Offline-Cache für die App-Dateien + Push-Benachrichtigungen.
 // Bei Änderungen an App-Dateien VERSION erhöhen, damit Geräte das Update laden.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const STATIC_CACHE = `life-os-static-${VERSION}`;
 const RUNTIME_CACHE = `life-os-runtime-${VERSION}`;
 

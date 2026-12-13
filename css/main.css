@@ -1301,6 +1301,30 @@ textarea:focus,
     margin-bottom: 1.25rem;
 }
 
+/* Mobil: kein Doppeltipp-Zoom (Pinch-Zoom bleibt erhalten) */
+*,
+*::before,
+*::after {
+    touch-action: manipulation;
+}
+
+/* Schnelles Mehrfachtippen markiert keinen Text */
+button,
+.card,
+.flip-card,
+.app-header h1 {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* iOS zoomt beim Fokussieren von Feldern mit weniger als 16px Schrift */
+@media (pointer: coarse) {
+    .notes-field {
+        font-size: 1rem;
+    }
+}
+
 /* Icon-Buttons: SVG exakt mittig */
 .check,
 .chip button {
