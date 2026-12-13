@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+backups/
+*.local.json
+service-account*.json

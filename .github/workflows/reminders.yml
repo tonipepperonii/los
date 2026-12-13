@@ -1,0 +1,52 @@
+name: Review-Erinnerungen
+
+on:
+  schedule:
+    # Stündlich zu Minute 7 (zur vollen Stunde sind GitHub-Runner oft überlastet).
+    - cron: '7 * * * *'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'Test-Push an alle Geräte senden'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: reminders
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: scripts/reminders
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: node send.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
+          TEST_PUSH: ${{ inputs.test == true && 'true' || 'false' }}
+      # GitHub deaktiviert geplante Workflows in öffentlichen Repos nach 60 Tagen ohne Commits.
+      # Das erneute Aktivieren setzt diesen Zähler zurück (einmal täglich reicht).
+      - name: Keepalive
+        if: github.event_name == 'schedule'
+        working-directory: .
+        run: |
+          if [ "$(TZ=Europe/Berlin date +%H)" = "03" ]; then
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/reminders.yml/enable"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
